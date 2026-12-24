@@ -2,28 +2,83 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Expense Tracker</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div>
-    <h1>Expense Tracker</h1>
-    <form id="expense-form">
-      <input type="text" placeholder="Expense Name" id="expense-name" required />
-      <input type="number" placeholder="Amount" id="expense-amount" required />
-      <select id="expense-category">
-        <option value="food">Food</option>
-        <option value="transport">Transport</option>
-        <option value="entertainment">Entertainment</option>
-        <option value="others">Others</option>
-      </select>
-      <button type="submit">Add Expense</button>
+
+  <header>
+    <h1>💰 Expense Tracker</h1>
+  </header>
+
+  <main>
+
+    <!-- ===== INPUT FORM ===== -->
+    <form id="expense-form" class="input-section">
+      <input type="text" id="expense-name" placeholder="Expense Name" required>
+      <input type="number" id="expense-amount" placeholder="Amount" required>
+      
+      <input list="categories" id="expense-category" placeholder="Category">
+      <datalist id="categories"></datalist>
+
+      <input type="date" id="expense-date">
+      <button type="submit">Add</button>
     </form>
-    <div id="expense-list"></div>
-    <div id="summary"></div>
-  </div>
-  <script src="api.js"></script>
+
+   <!-- ===== FILTER & CURRENCY ===== -->
+<section class="filter-section">
+  <label for="filter-category">Filter by Category:</label>
+  <select id="filter-category">
+    <option value="all">All</option>
+  </select>
+
+  <label for="currency">Currency:</label>
+  <select id="currency">
+    <option value="INR">₹ INR</option>
+    <option value="USD">$ USD</option>
+  </select>
+</section>
+
+
+    <!-- ===== TABLE ===== -->
+    <section class="table-section">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="expense-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- ===== SUMMARY ===== -->
+    <section class="summary">
+      <h3 id="summary">Total Expense: $0.00</h3>
+    </section>
+
+    <!-- ===== IMPORT / EXPORT ===== -->
+    <section class="filter-section">
+      <button id="export-btn">Export CSV</button>
+      <input type="file" id="import-input" accept=".csv">
+    </section>
+
+    <!-- ===== CHART ===== -->
+    <section class="chart-section">
+      <canvas id="expense-chart"></canvas>
+    </section>
+
+  </main>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="script.js"></script>
+
 </body>
 </html>
