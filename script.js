@@ -54,6 +54,7 @@ form.addEventListener('submit', e => {
     category,
     date
   });
+  apiAddExpense(name, amount, category);
 
   save();
   form.reset();
