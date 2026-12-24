@@ -17,6 +17,7 @@ form.addEventListener('submit', function (e) {
 
   // Add new expense to array
   expenses.push({ name, amount, category });
+  apiAddExpense(name, amount, category);
 
   // Save expenses to localStorage
   localStorage.setItem('expenses', JSON.stringify(expenses));
