@@ -9,6 +9,9 @@ const importInput = document.getElementById('import-input');
 
 // ===== Load from LocalStorage =====
 let expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+const today = () => new Date().toISOString().slice(0, 10);
+expenses.forEach(e => { if (!e.date) e.date = today(); });
+localStorage.setItem('expenses', JSON.stringify(expenses));
 const savedCurrency = localStorage.getItem('currency') || 'INR';
 if (currencySelect) currencySelect.value = savedCurrency;
 
@@ -77,7 +80,7 @@ function displayExpenses() {
       <td>${e.name}</td>
       <td>${capitalize(e.category)}</td>
       <td>${formatMoney(e.amount)}</td>
-      <td>${e.date}</td>
+      <td>${e.date || today()}</td>
       <td>
         <button class="btn btn-edit" data-id="${e.id}">Edit</button>
         <button class="btn btn-delete" data-id="${e.id}">Delete</button>
@@ -103,7 +106,7 @@ tbody.addEventListener('click', e => {
     document.getElementById('expense-name').value = exp.name;
     document.getElementById('expense-amount').value = exp.amount;
     document.getElementById('expense-category').value = exp.category;
-    document.getElementById('expense-date').value = exp.date;
+    document.getElementById('expense-date').value = exp.date || today();
 
     expenses = expenses.filter(x => x.id !== id);
   }
